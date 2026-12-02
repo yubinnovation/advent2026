@@ -25,6 +25,24 @@ public class Day1 {
     return returnArr;
   }
 
+  public static int[] bottom3(ArrayList<Integer> ids, ArrayList<Integer> freq) {
+    int[] returnArr = new int[3];
+    for (int loops = 0; loops < 3; loops++) {
+      int least = freq.get(0).intValue();
+      int ind = 0;
+      for (int i = 0; i < freq.size(); i++) {
+        if (freq.get(i).compareTo(least) < 0) {
+          least = freq.get(i).intValue();
+          ind = i;
+        }
+      }
+      returnArr[loops] = ids.get(ind).intValue();
+      ids.remove(ind);
+      freq.remove(ind);
+    }
+    return returnArr;
+  }
+
   public static void main(String[] args) {
     ArrayList<Integer> IDs = new ArrayList<Integer>();
     ArrayList<Integer> Freq = new ArrayList<Integer>();
@@ -33,7 +51,7 @@ public class Day1 {
       File text = new File("Day1Text.txt");
       Scanner sc = new Scanner(text);
 
-      while (sc.hasNextLine()) {
+      while (sc.hasNextLine() && sc.hasNextInt()) {
         sc.nextLine();
         int nextNum = sc.nextInt();
         if (IDs.indexOf(nextNum) == -1) {
@@ -48,6 +66,13 @@ public class Day1 {
     catch (FileNotFoundException e) {
       System.out.println("FileNotFoundException");
     }
-    System.out.println(Arrays.toString(top3(IDs, Freq)));
+
+    int[] answer = top3(IDs, Freq);
+    System.out.println(Arrays.toString(answer));
+    System.out.println("PRODUCT: " + (answer[0] * answer[1] * answer[2]));
+
+    int[] answer2 = bottom3(IDs, Freq);
+    System.out.println("\n" + Arrays.toString(answer2));
+    System.out.println("PRODUCT: " + (answer2[0] * answer2[1] * answer2[2]));
   }
 }
