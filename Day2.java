@@ -56,7 +56,8 @@ public class Day2 {
     try {
       Scanner sc = new Scanner(new File("Day2Text.txt"));
       char[] directions = sc.next().toCharArray();
-      directions = rearrange(directions);
+      // directions = rearrange(directions);
+      // ^ Uncomment for Part 2
       for (int j = 0; j < directions.length; j++) {
         i += distToNext(pathArr, i, directions[j]);
       }
